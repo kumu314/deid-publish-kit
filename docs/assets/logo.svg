@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="36%" r="72%">
+      <stop offset="0%" stop-color="#1d2a45"/>
+      <stop offset="100%" stop-color="#101623"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0c75e"/>
+      <stop offset="100%" stop-color="#d9a83c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#glow)"/>
+  <rect x="10" y="10" width="492" height="492" rx="88" fill="none" stroke="#26334f" stroke-width="3"/>
+
+  <!-- manuscript lines: three prose lines as gold dashes -->
+  <g stroke="url(#gold)" stroke-width="14" stroke-linecap="round">
+    <line x1="128" y1="150" x2="384" y2="150"/>
+    <line x1="128" y1="212" x2="352" y2="212"/>
+    <line x1="128" y1="274" x2="384" y2="274"/>
+  </g>
+
+  <!-- redaction bar covering the middle line's tail -->
+  <rect x="216" y="190" width="136" height="44" rx="8" fill="#04070d" stroke="#43c17e" stroke-width="5"/>
+
+  <!-- verdict seal: leak-free -->
+  <circle cx="256" cy="374" r="46" fill="#173425" stroke="#2fa36b" stroke-width="6"/>
+  <path d="M236 374 l14 15 l28 -32" fill="none" stroke="#43c17e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
