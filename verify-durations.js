@@ -22,7 +22,11 @@ const fs = require('fs');
 
 const argv = process.argv.slice(2);
 const flags = {};
-for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) flags[argv[i].slice(2)] = argv[++i];
+for (let i = 0; i < argv.length; i++) {
+  if (argv[i] === '--json') flags.json = true;
+  else if (argv[i] === '--fixture' && argv[i + 1] && !argv[i + 1].startsWith('--')) flags.fixture = argv[++i];
+  else { console.error('usage: node verify-durations.js --fixture <rows.json> [--json]'); process.exit(2); }
+}
 if (!flags.fixture) { console.error('usage: node verify-durations.js --fixture <rows.json> [--json]'); process.exit(2); }
 
 const fx = JSON.parse(fs.readFileSync(flags.fixture, 'utf8'));
@@ -52,6 +56,7 @@ const dayClaims = (fx.day_claims || []).map(c => {
 });
 
 const all = [...durationClaims, ...dayClaims];
+if (!all.length) { console.error('fixture contains no duration or day claims to verify'); process.exit(2); }
 const bad = all.filter(c => !c.ok);
 
 if (flags.json) {
