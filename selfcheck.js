@@ -62,6 +62,16 @@ const bad = run('durations:near-miss control must fail', [here('verify-durations
 const bm = bad && bad.mismatches;
 results.push({ check: 'durations:exactly the planted near-miss is reported', ok: !!bm && bm.length === 1 && bm[0].label.startsWith('F '), mismatches: bm });
 
+// The documented --json flag is boolean and may appear before or after --fixture.
+for (const args of [['--fixture', here('fixtures/rows.json'), '--json'], ['--json', '--fixture', here('fixtures/rows.json')]]) {
+  const report = run('durations:full report flag at ' + (args[0] === '--json' ? 'start' : 'end'),
+    [here('verify-durations.js'), ...args], 0);
+  results.push({ check: 'full report contains both rows and claims', ok: !!(report && Array.isArray(report.rows) && Array.isArray(report.claims)) });
+}
+const noClaims = path.join(tmp, 'no-claims.json');
+fs.writeFileSync(noClaims, JSON.stringify({anchor:'2000-01-01T00:00:00Z', rows:[], claims:[]}));
+run('durations:no claims must not pass', [here('verify-durations.js'), '--fixture', noClaims], 2);
+
 // 5. end-to-end derivation
 const cfg = {
   master: here('fixtures/master-sample.md'),
